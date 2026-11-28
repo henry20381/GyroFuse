@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 点号命名会隐含继承，必须有这个基类 -->
+    <style name="Theme.GyroPad" parent="@android:style/Theme.Material.NoActionBar" />
+
+    <!-- 弹窗主题：明确禁止系统强制深色。部分系统（HyperOS 等）在深色系统下会把
+         对话框文字反成白色，而本应用自己管理深浅色并用白色卡片做背景，会变成白字白底。 -->
+    <style name="Theme.GyroPad.Dialog.Dark" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <style name="Theme.GyroPad.Dialog.Light" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <!-- 深色基类：状态栏/导航栏图标用浅色，对话框用深色 -->
+    <style name="Theme.GyroPad.Dark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:alertDialogTheme">@style/Theme.GyroPad.Dialog.Dark</item>
+    </style>
+
+    <!-- 浅色基类：状态栏/导航栏图标必须反色成深色，否则白字看不清 -->
+    <style name="Theme.GyroPad.Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:alertDialogTheme">@style/Theme.GyroPad.Dialog.Light</item>
+    </style>
+
+    <!-- 预设 0 夜焰 深色 -->
+    <style name="Theme.GyroPad.P0D" parent="@style/Theme.GyroPad.Dark">
+        <item name="gpBg">#0F1115</item>
+        <item name="gpCard">#171A21</item>
+        <item name="gpStroke">#262B36</item>
+        <item name="gpText">#E6EAF2</item>
+        <item name="gpTextDim">#9AA4B2</item>
+        <item name="gpWarn">#FBBF24</item>
+        <item name="gpErr">#F87171</item>
+        <item name="gpAccent">#4ADE80</item>
+        <item name="gpAccentDim">#1F7A4C</item>
+        <item name="gpOnAccent">#08110C</item>
+        <item name="android:windowBackground">#0F1115</item>
+        <item name="android:statusBarColor">#0F1115</item>
+        <item name="android:navigationBarColor">#0F1115</item>
+        <item name="android:colorAccent">#4ADE80</item>
+        <item name="android:textColorPrimary">#E6EAF2</item>
+        <item name="android:textColorSecondary">#9AA4B2</item>
+    </style>
+
+    <!-- 预设 0 夜焰 浅色 -->
+    <style name="Theme.GyroPad.P0L" parent="@style/Theme.GyroPad.Light">
+        <item name="gpBg">#F6F7F9</item>
+        <item name="gpCard">#FFFFFF</item>
+        <item name="gpStroke">#E3E6EC</item>
+        <item name="gpText">#14181F</item>
+        <item name="gpTextDim">#667085</item>
+        <item name="gpWarn">#B45309</item>
+        <item name="gpErr">#DC2626</item>
+        <item name="gpAccent">#4ADE80</item>
+        <item name="gpAccentDim">#1F7A4C</item>
+        <item name="gpOnAccent">#08110C</item>
+        <item name="android:windowBackground">#F6F7F9</item>
+        <item name="android:statusBarColor">#F6F7F9</item>
+        <item name="android:navigationBarColor">#F6F7F9</item>
+        <item name="android:colorAccent">#4ADE80</item>
+        <item name="android:textColorPrimary">#14181F</item>
+        <item name="android:textColorSecondary">#667085</item>
+    </style>
+
+    <!-- 预设 1 深空 深色 -->
+    <style name="Theme.GyroPad.P1D" parent="@style/Theme.GyroPad.Dark">
+        <item name="gpBg">#0A1020</item>
+        <item name="gpCard">#131B2E</item>
+        <item name="gpStroke">#23304A</item>
+        <item name="gpText">#E4EBFA</item>
+        <item name="gpTextDim">#93A3C0</item>
+        <item name="gpWarn">#FBBF24</item>
+        <item name="gpErr">#F87171</item>
+        <item name="gpAccent">#60A5FA</item>
+        <item name="gpAccentDim">#1D4ED8</item>
+        <item name="gpOnAccent">#06121F</item>
+        <item name="android:windowBackground">#0A1020</item>
+        <item name="android:statusBarColor">#0A1020</item>
+        <item name="android:navigationBarColor">#0A1020</item>
+        <item name="android:colorAccent">#60A5FA</item>
+        <item name="android:textColorPrimary">#E4EBFA</item>
+        <item name="android:textColorSecondary">#93A3C0</item>
+    </style>
+
+    <!-- 预设 1 深空 浅色 -->
+    <style name="Theme.GyroPad.P1L" parent="@style/Theme.GyroPad.Light">
+        <item name="gpBg">#F3F6FC</item>
+        <item name="gpCard">#FFFFFF</item>
+        <item name="gpStroke">#DDE5F2</item>
+        <item name="gpText">#101828</item>
+        <item name="gpTextDim">#5B6B85</item>
+        <item name="gpWarn">#B45309</item>
+        <item name="gpErr">#DC2626</item>
+        <item name="gpAccent">#60A5FA</item>
+        <item name="gpAccentDim">#1D4ED8</item>
+        <item name="gpOnAccent">#06121F</item>
+        <item name="android:windowBackground">#F3F6FC</item>
+        <item name="android:statusBarColor">#F3F6FC</item>
+        <item name="android:navigationBarColor">#F3F6FC</item>
+        <item name="android:colorAccent">#60A5FA</item>
+        <item name="android:textColorPrimary">#101828</item>
+        <item name="android:textColorSecondary">#5B6B85</item>
+    </style>
+
+    <!-- 预设 2 石墨 深色 -->
+    <style name="Theme.GyroPad.P2D" parent="@style/Theme.GyroPad.Dark">
+        <item name="gpBg">#101112</item>
+        <item name="gpCard">#1A1B1D</item>
+        <item name="gpStroke">#2A2C2F</item>
+        <item name="gpText">#ECEDEE</item>
+        <item name="gpTextDim">#9BA0A6</item>
+        <item name="gpWarn">#FBBF24</item>
+        <item name="gpErr">#F87171</item>
+        <item name="gpAccent">#94A3B8</item>
+        <item name="gpAccentDim">#475569</item>
+        <item name="gpOnAccent">#0B1220</item>
+        <item name="android:windowBackground">#101112</item>
+        <item name="android:statusBarColor">#101112</item>
+        <item name="android:navigationBarColor">#101112</item>
+        <item name="android:colorAccent">#94A3B8</item>
+        <item name="android:textColorPrimary">#ECEDEE</item>
+        <item name="android:textColorSecondary">#9BA0A6</item>
+    </style>
+
+    <!-- 预设 2 石墨 浅色 -->
+    <style name="Theme.GyroPad.P2L" parent="@style/Theme.GyroPad.Light">
+        <item name="gpBg">#F5F5F6</item>
+        <item name="gpCard">#FFFFFF</item>
+        <item name="gpStroke">#E2E3E5</item>
+        <item name="gpText">#17181A</item>
+        <item name="gpTextDim">#6B7076</item>
+        <item name="gpWarn">#B45309</item>
+        <item name="gpErr">#DC2626</item>
+        <item name="gpAccent">#64748B</item>
+        <item name="gpAccentDim">#334155</item>
+        <item name="gpOnAccent">#FFFFFF</item>
+        <item name="android:windowBackground">#F5F5F6</item>
+        <item name="android:statusBarColor">#F5F5F6</item>
+        <item name="android:navigationBarColor">#F5F5F6</item>
+        <item name="android:colorAccent">#64748B</item>
+        <item name="android:textColorPrimary">#17181A</item>
+        <item name="android:textColorSecondary">#6B7076</item>
+    </style>
+
+    <!-- 预设 3 暖砂 深色 -->
+    <style name="Theme.GyroPad.P3D" parent="@style/Theme.GyroPad.Dark">
+        <item name="gpBg">#16110D</item>
+        <item name="gpCard">#221A14</item>
+        <item name="gpStroke">#33281F</item>
+        <item name="gpText">#F4EBDD</item>
+        <item name="gpTextDim">#B9A894</item>
+        <item name="gpWarn">#FBBF24</item>
+        <item name="gpErr">#F87171</item>
+        <item name="gpAccent">#FB923C</item>
+        <item name="gpAccentDim">#C2410C</item>
+        <item name="gpOnAccent">#1A0B03</item>
+        <item name="android:windowBackground">#16110D</item>
+        <item name="android:statusBarColor">#16110D</item>
+        <item name="android:navigationBarColor">#16110D</item>
+        <item name="android:colorAccent">#FB923C</item>
+        <item name="android:textColorPrimary">#F4EBDD</item>
+        <item name="android:textColorSecondary">#B9A894</item>
+    </style>
+
+    <!-- 预设 3 暖砂 浅色 -->
+    <style name="Theme.GyroPad.P3L" parent="@style/Theme.GyroPad.Light">
+        <item name="gpBg">#FBF6EF</item>
+        <item name="gpCard">#FFFFFF</item>
+        <item name="gpStroke">#EBDFCE</item>
+        <item name="gpText">#2A2118</item>
+        <item name="gpTextDim">#7A6A57</item>
+        <item name="gpWarn">#B45309</item>
+        <item name="gpErr">#DC2626</item>
+        <item name="gpAccent">#EA7C22</item>
+        <item name="gpAccentDim">#C2410C</item>
+        <item name="gpOnAccent">#1A0B03</item>
+        <item name="android:windowBackground">#FBF6EF</item>
+        <item name="android:statusBarColor">#FBF6EF</item>
+        <item name="android:navigationBarColor">#FBF6EF</item>
+        <item name="android:colorAccent">#EA7C22</item>
+        <item name="android:textColorPrimary">#2A2118</item>
+        <item name="android:textColorSecondary">#7A6A57</item>
+    </style>
+
+    <!-- 预设 4 青岚 深色 -->
+    <style name="Theme.GyroPad.P4D" parent="@style/Theme.GyroPad.Dark">
+        <item name="gpBg">#0B1514</item>
+        <item name="gpCard">#14201F</item>
+        <item name="gpStroke">#22332F</item>
+        <item name="gpText">#E3F0ED</item>
+        <item name="gpTextDim">#93ABA6</item>
+        <item name="gpWarn">#FBBF24</item>
+        <item name="gpErr">#F87171</item>
+        <item name="gpAccent">#22D3EE</item>
+        <item name="gpAccentDim">#0E7490</item>
+        <item name="gpOnAccent">#04171A</item>
+        <item name="android:windowBackground">#0B1514</item>
+        <item name="android:statusBarColor">#0B1514</item>
+        <item name="android:navigationBarColor">#0B1514</item>
+        <item name="android:colorAccent">#22D3EE</item>
+        <item name="android:textColorPrimary">#E3F0ED</item>
+        <item name="android:textColorSecondary">#93ABA6</item>
+    </style>
+
+    <!-- 预设 4 青岚 浅色 -->
+    <style name="Theme.GyroPad.P4L" parent="@style/Theme.GyroPad.Light">
+        <item name="gpBg">#F2F8F7</item>
+        <item name="gpCard">#FFFFFF</item>
+        <item name="gpStroke">#DCEAE7</item>
+        <item name="gpText">#12201D</item>
+        <item name="gpTextDim">#56706B</item>
+        <item name="gpWarn">#B45309</item>
+        <item name="gpErr">#DC2626</item>
+        <item name="gpAccent">#0891B2</item>
+        <item name="gpAccentDim">#0E7490</item>
+        <item name="gpOnAccent">#FFFFFF</item>
+        <item name="android:windowBackground">#F2F8F7</item>
+        <item name="android:statusBarColor">#F2F8F7</item>
+        <item name="android:navigationBarColor">#F2F8F7</item>
+        <item name="android:colorAccent">#0891B2</item>
+        <item name="android:textColorPrimary">#12201D</item>
+        <item name="android:textColorSecondary">#56706B</item>
+    </style>
+
+    <!-- 自定义强调色（仅在「自定义强调色」打勾时叠加） -->
+    <style name="Theme.GyroPad.A0">
+        <item name="gpAccent">#4ADE80</item>
+        <item name="gpAccentDim">#1F7A4C</item>
+        <item name="gpOnAccent">#08110C</item>
+        <item name="android:colorAccent">#4ADE80</item>
+    </style>
+
+    <style name="Theme.GyroPad.A1">
+        <item name="gpAccent">#60A5FA</item>
+        <item name="gpAccentDim">#1D4ED8</item>
+        <item name="gpOnAccent">#06121F</item>
+        <item name="android:colorAccent">#60A5FA</item>
+    </style>
+
+    <style name="Theme.GyroPad.A2">
+        <item name="gpAccent">#A78BFA</item>
+        <item name="gpAccentDim">#6D28D9</item>
+        <item name="gpOnAccent">#0B0620</item>
+        <item name="android:colorAccent">#A78BFA</item>
+    </style>
+
+    <style name="Theme.GyroPad.A3">
+        <item name="gpAccent">#FB923C</item>
+        <item name="gpAccentDim">#C2410C</item>
+        <item name="gpOnAccent">#1A0B03</item>
+        <item name="android:colorAccent">#FB923C</item>
+    </style>
+
+    <style name="Theme.GyroPad.A4">
+        <item name="gpAccent">#F472B6</item>
+        <item name="gpAccentDim">#BE185D</item>
+        <item name="gpOnAccent">#1B0410</item>
+        <item name="android:colorAccent">#F472B6</item>
+    </style>
+
+    <style name="Theme.GyroPad.A5">
+        <item name="gpAccent">#22D3EE</item>
+        <item name="gpAccentDim">#0E7490</item>
+        <item name="gpOnAccent">#04171A</item>
+        <item name="android:colorAccent">#22D3EE</item>
+    </style>
+
+    <!-- 启动时的默认主题（真正的主题在 MainActivity 里按设置应用） -->
+    <style name="AppTheme" parent="Theme.GyroPad.P0D" />
+
+
+    <!-- 卡片与控件通用样式（颜色全部走主题属性） -->
+    <style name="Card">
+        <item name="android:background">@drawable/card_bg</item>
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <style name="SectionTitle">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/gpText</item>
+    </style>
+
+    <style name="Label">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/gpTextDim</item>
+    </style>
+
+    <style name="Value">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/gpAccent</item>
+    </style>
+
+    <style name="PrimaryButton" parent="@android:style/Widget.Material.Button">
+        <item name="android:background">@drawable/btn_primary</item>
+        <item name="android:foreground">@drawable/fg_focus</item>
+        <item name="android:textColor">?attr/gpOnAccent</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SecondaryButton" parent="@android:style/Widget.Material.Button">
+        <item name="android:background">@drawable/btn_secondary</item>
+        <item name="android:foreground">@drawable/fg_focus</item>
+        <item name="android:textColor">?attr/gpText</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- 滑块左右两侧的 -/+ 小按钮 -->
+    <style name="StepButton" parent="@style/SecondaryButton">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:paddingLeft">0dp</item>
+        <item name="android:paddingRight">0dp</item>
+    </style>
+
+    <!-- 横屏页签 -->
+    <style name="Tab">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/gpTextDim</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:foreground">@drawable/fg_focus</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+</resources>

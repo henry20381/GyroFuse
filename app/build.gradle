@@ -1,0 +1,98 @@
+plugins { id 'com.android.application' }
+
+// 签名信息放在仓库根目录的 keystore.properties（已在 .gitignore 中排除）。
+// 文件不存在时：release 产出未签名 APK，debug 使用系统默认调试签名，方便他人直接编译。
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+def hasSigning = keystorePropsFile.exists() && keystoreProps.getProperty('storeFile')
+
+android {
+    namespace 'com.henry.gyrofuse'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId "com.henry.gyrofuse"
+        minSdk 26
+        targetSdk 36
+        versionCode 14
+        versionName "1.2.9"
+        ndk { abiFilters 'arm64-v8a' }
+    }
+
+    signingConfigs {
+        if (hasSigning) {
+            release {
+                storeFile rootProject.file(keystoreProps.getProperty('storeFile'))
+                storePassword keystoreProps.getProperty('storePassword')
+                keyAlias keystoreProps.getProperty('keyAlias')
+                keyPassword keystoreProps.getProperty('keyPassword')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (hasSigning) signingConfig signingConfigs.release
+        }
+        release {
+            minifyEnabled false
+            if (hasSigning) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            returnDefaultValues = true
+        }
+    }
+
+    buildFeatures {
+        aidl true
+        buildConfig false
+    }
+
+    androidResources {
+        noCompress 'so'
+    }
+
+    // 原生 helper 以 libpadgyrod.so 形式打包（实为 PIE 可执行文件），
+    // 由 Shizuku 的 shell 进程复制到 /data/local/tmp 后执行。
+    packaging {
+        jniLibs { useLegacyPackaging = true }
+    }
+}
+
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}
+
+tasks.withType(Test).configureEach {
+    maxHeapSize = "1100m"
+    testLogging {
+        events "passed", "failed", "standardOut", "standardError"
+        exceptionFormat "full"
+    }
+}
+
+// 沙箱/CI 里 Robolectric 默认把 android-all 下载到临时目录，跑完即丢。
+// 设置 GYROPAD_MAVEN_REPO 可复用本地 Maven 仓库，普通构建不受影响。
+def roboRepo = System.getenv("GYROPAD_MAVEN_REPO")
+if (roboRepo != null && !roboRepo.isEmpty()) {
+    tasks.withType(Test).configureEach {
+        systemProperty 'maven.repo.local', roboRepo
+    }
+}

@@ -1,0 +1,62 @@
+GyroFuse 许可协议
+版本 1.0（2026-11-28）
+
+版权所有 © 2026 Henry。保留所有权利。
+
+一、许可授予
+
+在遵守本协议的前提下，作者授予您一项个人的、非独占的、不可转让的许可，允许您：
+
+1. 在您拥有或控制的设备上安装、运行本软件，用于个人、非商业目的；
+2. 将本软件的官方安装包（未经任何修改的原始副本）免费分享给他人，但须完整保留本协议和版权声明，且不得以任何形式收取费用。
+
+二、限制
+
+未经作者事先书面许可，您不得：
+
+1. 修改、改编、翻译本软件，或基于本软件制作衍生作品；
+2. 反编译、反汇编或以其他方式试图获取本软件的源代码，法律强制允许的情形除外；
+3. 销售、出租、出借本软件，或将本软件用于任何商业目的，包括但不限于付费下载、捆绑销售、随商业产品分发、作为收费服务的一部分提供；
+4. 移除或更改本软件中的版权、许可或其他权利声明；
+5. 以本软件作者或任何第三方授权的名义进行宣传，暗示与本软件或相关商标存在官方关联。
+
+三、第三方组件
+
+本协议仅适用于本应用的自身代码。本应用使用的第三方组件仍适用其各自的许可证，
+详见 THIRD_PARTY_NOTICES.md 与应用内「关于 → 许可」：
+
+1. Shizuku API（dev.rikka.shizuku:api、dev.rikka.shizuku:provider）
+   版权所有 © 2021 RikkaW，MIT License。
+2. AndroidX Annotation（androidx.annotation:annotation）
+   Apache License 2.0。
+3. 本应用参考了 Linux 内核 hid-nintendo / hid-playstation 驱动的协议事实，
+   未复制其源代码；协议与常量属于功能性信息。
+4. Shizuku 应用本身由用户自行安装，不随本应用分发。
+
+四、免责声明
+
+本软件按“现状”提供，不附带任何明示或默示的担保，包括但不限于适销性、特定用途适用性和不侵权的担保。
+在法律允许的最大范围内，作者不对因使用或无法使用本软件而产生的任何直接或间接损失承担责任。
+
+五、其他
+
+本协议不授予您任何商标权。Nintendo Switch、PlayStation、DualShock 等名称和商标归其各自权利人所有。
+本软件与 Nintendo、Sony、Capcom、RikkaApps 均无关联。
+如本协议的任何条款被认定无效，其余条款仍然有效。
+
+------------------------------------------------------------------------
+
+English Summary
+
+Copyright © 2026 Henry. All rights reserved.
+
+You are granted a personal, non-exclusive, non-transferable license to install and use
+this software for personal, non-commercial purposes, and to share unmodified official
+packages free of charge, provided this license and all copyright notices are kept intact.
+You may not modify, reverse engineer (except as permitted by applicable law), sell, rent,
+or otherwise use this software for any commercial purpose without prior written permission.
+Third-party components remain under their respective licenses. The software is provided
+"AS IS", without warranty of any kind. The Chinese text above prevails.
+
+Third-party licenses are listed in THIRD_PARTY_NOTICES.md and in the app under
+About → License.

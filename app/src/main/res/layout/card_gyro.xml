@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/SectionTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/section_gyro" />
+
+    <TextView
+        style="@style/Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/label_trigger" />
+
+    <Spinner
+        android:id="@+id/spMode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="44dp"
+        android:popupBackground="@drawable/popup_bg"
+        android:foreground="@drawable/fg_focus" />
+
+    <TextView
+        style="@style/Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/label_target" />
+
+    <Spinner
+        android:id="@+id/spOut"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="44dp"
+        android:popupBackground="@drawable/popup_bg"
+        android:foreground="@drawable/fg_focus" />
+
+    <TextView
+        android:id="@+id/tvOutHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textColor="?attr/gpTextDim"
+        android:textSize="12sp" />
+
+    <TextView
+        style="@style/Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/label_sens" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnSensMinus"
+            style="@style/StepButton"
+            android:layout_width="40dp"
+            android:layout_height="44dp"
+            android:text="−" />
+
+        <SeekBar
+            android:id="@+id/sbSens"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="6dp"
+            android:layout_marginRight="6dp"
+            android:layout_weight="1"
+            android:max="480"
+        android:foreground="@drawable/fg_focus" />
+
+        <Button
+            android:id="@+id/btnSensPlus"
+            style="@style/StepButton"
+            android:layout_width="40dp"
+            android:layout_height="44dp"
+            android:text="+" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvSens"
+        style="@style/Value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        style="@style/Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/label_sens_x" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnSensXMinus"
+            style="@style/StepButton"
+            android:layout_width="40dp"
+            android:layout_height="44dp"
+            android:text="−" />
+
+        <SeekBar
+            android:id="@+id/sbSensX"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="6dp"
+            android:layout_marginRight="6dp"
+            android:layout_weight="1"
+            android:max="500"
+        android:foreground="@drawable/fg_focus" />
+
+        <Button
+            android:id="@+id/btnSensXPlus"
+            style="@style/StepButton"
+            android:layout_width="40dp"
+            android:layout_height="44dp"
+            android:text="+" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvSensX"
+        style="@style/Value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        style="@style/Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/label_sens_y" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnSensYMinus"
+            style="@style/StepButton"
+            android:layout_width="40dp"
+            android:layout_height="44dp"
+            android:text="−" />
+
+        <SeekBar
+            android:id="@+id/sbSensY"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="6dp"
+            android:layout_marginRight="6dp"
+            android:layout_weight="1"
+            android:max="500"
+        android:foreground="@drawable/fg_focus" />
+
+        <Button
+            android:id="@+id/btnSensYPlus"
+            style="@style/StepButton"
+            android:layout_width="40dp"
+            android:layout_height="44dp"
+            android:text="+" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvSensY"
+        style="@style/Value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        style="@style/Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/label_rate" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnRateMinus"
+            style="@style/StepButton"
+            android:layout_width="40dp"
+            android:layout_height="44dp"
+            android:text="−" />
+
+        <SeekBar
+            android:id="@+id/sbRate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="6dp"
+            android:layout_marginRight="6dp"
+            android:layout_weight="1"
+            android:max="700"
+        android:foreground="@drawable/fg_focus" />
+
+        <Button
+            android:id="@+id/btnRatePlus"
+            style="@style/StepButton"
+            android:layout_width="40dp"
+            android:layout_height="44dp"
+            android:text="+" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvRate"
+        style="@style/Value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        style="@style/Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/label_dead" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnDeadMinus"
+            style="@style/StepButton"
+            android:layout_width="40dp"
+            android:layout_height="44dp"
+            android:text="−" />
+
+        <SeekBar
+            android:id="@+id/sbDead"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="6dp"
+            android:layout_marginRight="6dp"
+            android:layout_weight="1"
+            android:max="300"
+        android:foreground="@drawable/fg_focus" />
+
+        <Button
+            android:id="@+id/btnDeadPlus"
+            style="@style/StepButton"
+            android:layout_width="40dp"
+            android:layout_height="44dp"
+            android:text="+" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvDead"
+        style="@style/Value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        style="@style/Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/label_smooth" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnSmoothMinus"
+            style="@style/StepButton"
+            android:layout_width="40dp"
+            android:layout_height="44dp"
+            android:text="−" />
+
+        <SeekBar
+            android:id="@+id/sbSmooth"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="6dp"
+            android:layout_marginRight="6dp"
+            android:layout_weight="1"
+            android:max="90"
+        android:foreground="@drawable/fg_focus" />
+
+        <Button
+            android:id="@+id/btnSmoothPlus"
+            style="@style/StepButton"
+            android:layout_width="40dp"
+            android:layout_height="44dp"
+            android:text="+" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvSmooth"
+        style="@style/Value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        style="@style/Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/label_min_out" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnMinOutMinus"
+            style="@style/StepButton"
+            android:layout_width="40dp"
+            android:layout_height="44dp"
+            android:text="−" />
+
+        <SeekBar
+            android:id="@+id/sbMinOut"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="6dp"
+            android:layout_marginRight="6dp"
+            android:layout_weight="1"
+            android:max="40"
+        android:foreground="@drawable/fg_focus" />
+
+        <Button
+            android:id="@+id/btnMinOutPlus"
+            style="@style/StepButton"
+            android:layout_width="40dp"
+            android:layout_height="44dp"
+            android:text="+" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvMinOut"
+        style="@style/Value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/hint_min_out"
+        android:textColor="?attr/gpTextDim"
+        android:textSize="12sp" />
+
+    <Button
+        android:id="@+id/btnGyroReset"
+        style="@style/SecondaryButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/btn_gyro_reset" />
+</LinearLayout>

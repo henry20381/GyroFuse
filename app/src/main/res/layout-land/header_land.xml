@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 横屏头部：标题 + 副标题在左，页签在右，最右是手动横屏与设置按钮 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="?attr/gpText"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:text="@string/header_subtitle"
+            android:textColor="?attr/gpTextDim"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tabBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="12dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tabStatus"
+            style="@style/Tab"
+            android:text="@string/tab_status" />
+
+        <TextView
+            android:id="@+id/tabPad"
+            style="@style/Tab"
+            android:text="@string/tab_pad" />
+
+        <TextView
+            android:id="@+id/tabGyro"
+            style="@style/Tab"
+            android:text="@string/tab_gyro" />
+
+        <TextView
+            android:id="@+id/tabCurve"
+            style="@style/Tab"
+            android:text="@string/tab_curve" />
+
+        <TextView
+            android:id="@+id/tabAxis"
+            style="@style/Tab"
+            android:text="@string/tab_axis" />
+
+        <TextView
+            android:id="@+id/tabDiag"
+            style="@style/Tab"
+            android:text="@string/tab_diag" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnOrient"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginRight="2dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:foreground="@drawable/fg_focus"
+        android:contentDescription="手动横屏"
+        android:src="@drawable/ic_rotate"
+        android:tint="?attr/gpTextDim" />
+
+    <ImageButton
+        android:id="@+id/btnSettings"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:foreground="@drawable/fg_focus"
+        android:contentDescription="主题设置"
+        android:src="@drawable/ic_settings"
+        android:tint="?attr/gpTextDim" />
+</LinearLayout>

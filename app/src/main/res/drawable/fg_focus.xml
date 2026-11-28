@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 手柄方向键选中控件时的高亮边框（自定义背景的按钮默认没有焦点提示） -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="12dp" />
+            <stroke android:width="2dp" android:color="?attr/gpText" />
+        </shape>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

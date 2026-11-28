@@ -1,0 +1,13 @@
+plugins {
+    id 'com.android.application' version '8.13.0' apply false
+}
+
+// 构建产物目录：默认 app/build。沙箱/CI 里可用 GYROPAD_BUILD_OUT 指向别处
+// （某些挂载盘/中文路径下 AGP 打包 APK 会失败）。
+def buildOut = System.getenv("GYROPAD_BUILD_OUT")
+if (buildOut != null && !buildOut.isEmpty()) {
+    layout.buildDirectory = new File(buildOut, "root")
+    subprojects {
+        layout.buildDirectory = new File(buildOut, project.name)
+    }
+}

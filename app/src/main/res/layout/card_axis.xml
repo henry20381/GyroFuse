@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/SectionTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/section_axis" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/axis_desc"
+        android:textColor="?attr/gpTextDim"
+        android:textSize="12sp" />
+
+    <TextView
+        style="@style/Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/label_yaw" />
+
+    <Spinner
+        android:id="@+id/spYaw"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="44dp"
+        android:popupBackground="@drawable/popup_bg"
+        android:foreground="@drawable/fg_focus" />
+
+    <TextView
+        style="@style/Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/label_pitch" />
+
+    <Spinner
+        android:id="@+id/spPitch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="44dp"
+        android:popupBackground="@drawable/popup_bg"
+        android:foreground="@drawable/fg_focus" />
+
+    <CheckBox
+        android:id="@+id/cbInvX"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/cb_inv_x"
+        android:textColor="?attr/gpText"
+        android:textSize="14sp"
+        android:foreground="@drawable/fg_focus" />
+
+    <CheckBox
+        android:id="@+id/cbInvY"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/cb_inv_y"
+        android:textColor="?attr/gpText"
+        android:textSize="14sp"
+        android:foreground="@drawable/fg_focus" />
+
+    <CheckBox
+        android:id="@+id/cbSwap"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/cb_swap_xy"
+        android:textColor="?attr/gpText"
+        android:textSize="14sp"
+        android:foreground="@drawable/fg_focus" />
+
+    <CheckBox
+        android:id="@+id/cbOverride"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/cb_override"
+        android:textColor="?attr/gpText"
+        android:textSize="14sp"
+        android:foreground="@drawable/fg_focus" />
+
+    <Button
+        android:id="@+id/btnCal"
+        style="@style/SecondaryButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/btn_cal" />
+</LinearLayout>

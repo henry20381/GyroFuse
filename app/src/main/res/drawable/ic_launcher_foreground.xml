@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 自适应图标前景：使用用户提供的 r2.png（自带深色底，背景层也是同色）。
+     四周内缩 12dp，绿色手柄不会碰到图标边缘；只缩小、不放大。 -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="12dp"
+    android:insetTop="12dp"
+    android:insetRight="12dp"
+    android:insetBottom="12dp">
+    <bitmap
+        android:src="@drawable/ic_launcher_full"
+        android:gravity="fill" />
+</inset>

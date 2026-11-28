@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GyroFuse</string>
+    <string name="header_subtitle">物理手柄 + 手机陀螺仪 → 一个虚拟手柄</string>
+
+    <!-- 页签 -->
+    <string name="tab_status">状态</string>
+    <string name="tab_pad">手柄</string>
+    <string name="tab_gyro">体感</string>
+    <string name="tab_curve">曲线</string>
+    <string name="tab_axis">方向</string>
+    <string name="tab_diag">关于</string>
+
+    <!-- 状态 -->
+    <string name="section_status">运行状态</string>
+    <string name="status_shizuku_init">Shizuku：检查中…</string>
+    <string name="status_pad_init">虚拟手柄：未启动</string>
+    <string name="status_live_init">体感：—   摇杆：—   上报：—</string>
+    <string name="btn_shizuku">授权 Shizuku</string>
+    <string name="btn_toggle_start">启动融合</string>
+    <string name="btn_toggle_stop">关闭融合</string>
+    <string name="btn_battery">电池优化豁免</string>
+
+    <!-- 手柄 -->
+    <string name="section_pad">手柄</string>
+    <string name="label_phys_pad">物理手柄（Type-C / 蓝牙）</string>
+    <string name="btn_refresh">刷新</string>
+    <string name="label_pad_kind">虚拟手柄类型</string>
+    <string name="cb_grab">独占读取物理手柄（推荐，避免按键冲突）</string>
+    <string name="pad_auto">自动选择（第一个手柄）</string>
+    <string name="kind_hint_switch">Switch Pro：模拟器（Yuzu 等）识别为真的 Pro 手柄并带体感；部分安卓游戏只认 XInput 布局，若不识别请改通用手柄。</string>
+    <string name="kind_hint_ds4">DualShock 4：安卓游戏兼容性最好，带原生陀螺仪通道。</string>
+    <string name="kind_hint_generic">通用手柄：标准安卓手柄布局（左摇杆 X/Y、右摇杆 Z/RZ、L2/R2 走 GAS/BRAKE），兼容性最好但只有右摇杆映射。MHRise 这类原生游戏若识别不到前两种，选这个。</string>
+
+    <!-- 体感 -->
+    <string name="section_gyro">体感</string>
+    <string name="label_trigger">触发方式</string>
+    <string name="label_target">映射目标</string>
+    <string name="label_sens">灵敏度（总倍率）</string>
+    <string name="label_sens_x">水平方向额外倍率（左右转身）</string>
+    <string name="label_sens_y">垂直方向额外倍率（抬低头）</string>
+    <string name="label_rate">满摇杆角速度（越小越灵敏）</string>
+    <string name="label_dead">死区</string>
+    <string name="label_smooth">平滑（越大越稳、越钝）</string>
+    <string name="label_min_out">最小输出（防游戏摇杆死区）</string>
+    <string name="hint_min_out">0 为关闭。调大后慢速微调也能越过游戏自己的摇杆死区；太大会抖或自己漂。</string>
+    <string name="min_out_off">关闭</string>
+    <string name="btn_gyro_reset">恢复默认体感设置</string>
+    <string name="dialog_gyro_reset_title">恢复默认体感设置</string>
+    <string name="dialog_gyro_reset_message">将恢复：灵敏度 ×1.00、水平/垂直倍率 ×1.00、满摇杆角速度 110°/s、死区 0.01、平滑 0.05、最小输出 0。其它设置保持不变。</string>
+    <string name="btn_yes">是</string>
+    <string name="toast_gyro_reset">已恢复默认体感设置</string>
+    <string name="out_hint_native">原生体感：只把陀螺仪塞进 HID 的体感通道，需要模拟器读取。MHRise 等原生游戏读不到，视角不会动。</string>
+    <string name="out_hint_both">同时输出：右摇杆照常映射，HID 里也带体感数据。</string>
+    <string name="out_hint_stick">右摇杆：把转动速度换算成右摇杆位移，所有游戏都能用，是 MHRise 的推荐方式。</string>
+
+    <!-- 曲线 -->
+    <string name="section_curve">摇杆响应曲线</string>
+    <string name="curve_desc">曲线决定「转得慢时给多少摇杆量」。线性最直观；陡峭适合快速拉枪；缓和适合精细瞄准。选「自定义」可以直接拖动三个控制点。</string>
+    <string name="label_preset">预设</string>
+    <string name="curve_hint_linear">线性：转多快就给多少摇杆量，最直观。</string>
+    <string name="curve_hint_steep">陡峭：轻转就给较大摇杆量，适合快速拉枪，但精细瞄准会偏难。</string>
+    <string name="curve_hint_soft">缓和：小幅度转动更细腻，适合远距离精确瞄准。</string>
+    <string name="curve_hint_custom">自定义：拖动上面三个点，横轴是转动速度，纵轴是摇杆输出。</string>
+
+    <!-- 方向 -->
+    <string name="section_axis">方向与轴映射</string>
+    <string name="axis_desc">默认「自动」会用重力判断你是横屏还是竖屏握持，转身/抬头的手感在两种姿势下一致。只有自动模式出现问题时才需要手动指定轴。</string>
+    <string name="label_yaw">偏航（左右）使用轴</string>
+    <string name="label_pitch">俯仰（上下）使用轴</string>
+    <string name="cb_inv_x">反转水平方向</string>
+    <string name="cb_inv_y">反转垂直方向</string>
+    <string name="cb_swap_xy">交换水平/垂直</string>
+    <string name="cb_override">体感激活时覆盖物理右摇杆</string>
+    <string name="btn_cal">校准陀螺仪漂移（端起手柄保持静止 1 秒）</string>
+
+    <!-- 关于 -->
+    <string name="section_diag">关于 &amp; 诊断</string>
+    <string name="btn_self_test">自检：验证 uhid 与输入设备</string>
+    <string name="btn_logs">查看运行日志</string>
+    <string name="btn_about">关于 GyroFuse</string>
+    <string name="footer_hint">提示：本应用通过 Shizuku 以 shell 权限注册虚拟 HID 手柄，并独占读取物理手柄，所以游戏里只会看到一个手柄。不需要 root。</string>
+
+    <!-- 下拉选项 -->
+    <string-array name="pad_kinds">
+        <item>Switch Pro（推荐）</item>
+        <item>DualShock 4 / PS4</item>
+        <item>通用手柄（兼容性最好）</item>
+    </string-array>
+    <string-array name="kind_names">
+        <item>Switch Pro</item>
+        <item>DualShock 4</item>
+        <item>通用手柄</item>
+    </string-array>
+    <string-array name="gyro_modes">
+        <item>关闭</item>
+        <item>始终开启</item>
+        <item>按住 L2</item>
+        <item>按住 R2</item>
+        <item>L2 切换</item>
+        <item>R2 切换</item>
+    </string-array>
+    <string-array name="gyro_outputs">
+        <item>映射到右摇杆</item>
+        <item>原生体感（仅模拟器）</item>
+        <item>两者都要</item>
+    </string-array>
+    <string-array name="axis_names">
+        <item>X 轴</item>
+        <item>Y 轴</item>
+        <item>Z 轴</item>
+        <item>自动（按握持方向）</item>
+    </string-array>
+    <string-array name="curve_presets">
+        <item>线性</item>
+        <item>陡峭</item>
+        <item>缓和</item>
+        <item>自定义</item>
+    </string-array>
+    <string-array name="theme_modes">
+        <item>跟随系统</item>
+        <item>浅色</item>
+        <item>深色</item>
+    </string-array>
+    <string-array name="theme_presets">
+        <item>夜焰</item>
+        <item>深空</item>
+        <item>石墨</item>
+        <item>暖砂</item>
+        <item>青岚</item>
+    </string-array>
+    <string-array name="accent_names">
+        <item>绿</item>
+        <item>蓝</item>
+        <item>紫</item>
+        <item>橙</item>
+        <item>粉</item>
+        <item>青</item>
+    </string-array>
+    <string-array name="languages">
+        <item>中文</item>
+        <item>English</item>
+    </string-array>
+    <string-array name="home_actions">
+        <item>返回上一个应用</item>
+        <item>打开后台任务</item>
+        <item>无（不响应长按）</item>
+    </string-array>
+    <string-array name="orientation_options">
+        <item>充电口在右（横屏）</item>
+        <item>充电口在左（反向横屏）</item>
+        <item>跟随系统 / 自动旋转</item>
+    </string-array>
+
+    <!-- 设置 -->
+    <string name="settings_title">外观与操作</string>
+    <string name="label_color_mode">颜色模式</string>
+    <string name="label_preset_theme">预设主题</string>
+    <string name="cb_custom_accent">自定义强调色（不勾选则跟随预设主题）</string>
+    <string name="label_language">语言 / Language</string>
+    <string name="label_home_key">长按手柄 Home 键</string>
+    <string name="label_interface">界面操作</string>
+    <string name="cb_swap_ab">交换 %1$s 界面的 A/B 键（只影响本界面，不影响游戏里的虚拟手柄）</string>
+    <string name="settings_tip">改完立即生效。曲线、滑块、页签切换等设置不会丢失。</string>
+    <string name="btn_close">关闭</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_copy_all">复制全部</string>
+
+    <!-- 手动横屏 -->
+    <string name="orient_title">手动横屏</string>
+    <string name="orient_hint">如果画面上下颠倒，换另一个方向即可。</string>
+
+    <!-- Shizuku 状态 -->
+    <string name="shizuku_unavailable">未运行（请先启动 Shizuku 并授权）</string>
+    <string name="shizuku_no_permission">已连接，但本应用未授权</string>
+    <string name="shizuku_connected">已授权，shell 服务已连接</string>
+    <string name="shizuku_binding">已授权，正在连接 shell 服务…</string>
+    <string name="shizuku_waiting">已授权，等待连接 shell 服务</string>
+
+    <!-- 状态文本 -->
+    <string name="status_shizuku_prefix">Shizuku：%1$s</string>
+    <string name="status_pad_running">虚拟手柄：运行中 · %1$s · %2$s</string>
+    <string name="status_pad_starting">虚拟手柄：启动中…</string>
+    <string name="status_pad_stopped">虚拟手柄：未启动</string>
+    <string name="grab_off">独占关闭</string>
+    <string name="grab_ok">独占已生效</string>
+    <string name="grab_fail">独占失败</string>
+    <string name="grab_unknown">独占状态未知</string>
+    <string name="hint_grab_failed">物理手柄独占失败：游戏可能同时收到物理手柄输入。查看日志或降低系统限制的影响。</string>
+    <string name="hint_bottom_error">底层错误：%1$s</string>
+    <string name="live_format">体感：%1$s   L2:%2$.2f R2:%3$.2f\n上报：%4$.0f Hz   右摇杆：%5$+.2f / %6$+.2f   样本：%7$d</string>
+    <string name="gyro_active">激活</string>
+    <string name="gyro_idle">待机</string>
+    <string name="live_empty">体感：—   上报：—   右摇杆：—</string>
+
+    <!-- Toasts -->
+    <string name="toast_starting">正在启动虚拟手柄…</string>
+    <string name="toast_restart_for_grab">改动独占模式需要重启虚拟手柄</string>
+    <string name="toast_start_first">请先启动融合</string>
+    <string name="toast_calibrating">已开始校准，请保持手柄静止 1 秒</string>
+    <string name="toast_need_shizuku">请先授权 Shizuku</string>
+    <string name="toast_enum_failed">枚举失败: %1$s</string>
+    <string name="toast_no_pad">没找到手柄，确认已通过 Type-C 连好并打开开关</string>
+    <string name="toast_allow_in_shizuku">请在 Shizuku 弹窗里允许本应用</string>
+    <string name="toast_shizuku_ok">Shizuku 已授权，正在连接 shell 服务</string>
+    <string name="toast_need_shizuku_bound">请先授权并连接 Shizuku</string>
+    <string name="toast_self_testing">正在自检（会临时注册一个虚拟手柄）</string>
+    <string name="toast_copied">已复制到剪贴板</string>
+    <string name="toast_shizuku_missing">未安装 Shizuku</string>
+
+    <!-- 对话框 -->
+    <string name="dialog_shizuku_title">需要 Shizuku</string>
+    <string name="dialog_shizuku_message">本应用通过 Shizuku 取得 shell 权限来注册虚拟手柄，不需要 root。\n\n1. 安装 Shizuku（Play 商店 / GitHub 下载）\n2. 在开发者选项里打开「无线调试」，用 Shizuku 里的配对流程启动服务\n3. 回到本应用点「授权 Shizuku」\n\n如果 Shizuku 已经启动但仍显示未连接，点下面的按钮打开它。</string>
+    <string name="btn_open_shizuku">打开 Shizuku</string>
+    <string name="btn_download_shizuku">去下载</string>
+    <string name="dialog_self_test_title">自检结果</string>
+    <string name="dialog_logs_title">运行日志</string>
+    <string name="logs_no_service">shell 服务尚未连接。\n\n%1$s\n\n--- 诊断 ---\n%2$s\n\n如果一直连不上：确认 Shizuku 已用「无线调试」启动、版本是 13 以上，然后在 Shizuku 里强制停止本应用再重试。</string>
+    <string name="service_exited">padgyrod 已退出（查看日志：可能是 /dev/uhid 权限或 SELinux 限制）</string>
+    <string name="logs_empty">（暂无日志）</string>
+    <string name="logs_read_failed">读取日志失败: %1$s</string>
+    <string name="self_test_failed">selfTest 调用失败: %1$s</string>
+    <string name="self_test_empty">（无输出）</string>
+    <string name="about_title">关于 %1$s</string>
+    <string name="about_bilibili_label">B站主页：</string>
+    <string name="btn_license">许可</string>
+    <string name="dialog_license_title">许可与第三方声明</string>
+    <string name="license_load_failed">读取许可文本失败：%1$s</string>
+    <string name="about_text">%1$s  v%2$s\n把物理手柄与手机陀螺仪合并成一个虚拟 HID 手柄。\n\n作者：Henry × Claude Code × DeepSeek\n[[BILIBILI]]\n版权所有 © 2026 Henry，保留所有权利\n许可：允许个人非商业使用，并允许在不变更、不收费的前提下原样分享官方安装包；禁止修改、销售或用于商业目的。完整条款见下方「许可」按钮。\n\n第三方组件：\n• Shizuku API — MIT License（Copyright © 2021 RikkaW），其条款独立于本软件许可\n• AndroidX Annotation — Apache License 2.0\n• Switch Pro 与 DualShock 4 的报文格式参考了 Linux 内核 hid-nintendo / hid-playstation 驱动（GPL-2.0），仅参考协议事实，未复制其代码。\n\n参考项目：\n• Shizuku（免 root 的 shell 权限方案）\n  https://github.com/RikkaApps/Shizuku\n• Linux hid-nintendo / hid-playstation（Switch Pro 与 DS4 协议参考）\n  https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git\n\n本项目与 Nintendo / Sony / Capcom 无关，仅为个人自用工具。\n虚拟手柄仅在本机使用，不含任何游戏代码或资源。</string>
+    <string name="diag_config_header">当前配置:</string>
+    <string name="diag_section_header">--- 诊断 ---</string>
+
+    <!-- 通知 -->
+    <string name="notif_channel">虚拟手柄</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_stop">停止</string>
+    <string name="notif_idle">待机中</string>
+    <string name="notif_connecting">正在连接…</string>
+    <string name="notif_running">运行中</string>
+    <string name="notif_failed">启动失败</string>
+    <string name="notif_stopped">已停止</string>
+    <string name="notif_active">体感已激活</string>
+    <string name="notif_wait_trigger">运行中（按住扳机启用体感）</string>
+    <string name="notif_waiting_shizuku">等待 Shizuku 授权…</string>
+    <string name="curve_y_output">输出</string>
+    <string name="curve_x_input">输入 →</string>
+    <string name="curve_drag_hint">（选「自定义」后可拖动）</string>
+    <string name="no_gyro">此设备没有陀螺仪</string>
+</resources>

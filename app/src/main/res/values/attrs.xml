@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="gpBg" format="color" />
+    <attr name="gpCard" format="color" />
+    <attr name="gpStroke" format="color" />
+    <attr name="gpText" format="color" />
+    <attr name="gpTextDim" format="color" />
+    <attr name="gpAccent" format="color" />
+    <attr name="gpAccentDim" format="color" />
+    <attr name="gpOnAccent" format="color" />
+    <attr name="gpWarn" format="color" />
+    <attr name="gpErr" format="color" />
+</resources>

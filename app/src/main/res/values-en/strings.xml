@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GyroFuse</string>
+    <string name="header_subtitle">Physical controller + phone gyro → one virtual gamepad</string>
+
+    <string name="tab_status">Status</string>
+    <string name="tab_pad">Pad</string>
+    <string name="tab_gyro">Gyro</string>
+    <string name="tab_curve">Curve</string>
+    <string name="tab_axis">Axes</string>
+    <string name="tab_diag">About</string>
+
+    <string name="section_status">Status</string>
+    <string name="status_shizuku_init">Shizuku: checking…</string>
+    <string name="status_pad_init">Virtual pad: stopped</string>
+    <string name="status_live_init">Gyro: —   Stick: —   Rate: —</string>
+    <string name="btn_shizuku">Grant Shizuku</string>
+    <string name="btn_toggle_start">Start fusion</string>
+    <string name="btn_toggle_stop">Stop fusion</string>
+    <string name="btn_battery">Battery exemption</string>
+
+    <string name="section_pad">Controller</string>
+    <string name="label_phys_pad">Physical controller (USB-C / Bluetooth)</string>
+    <string name="btn_refresh">Refresh</string>
+    <string name="label_pad_kind">Virtual pad type</string>
+    <string name="cb_grab">Grab the physical controller exclusively (recommended)</string>
+    <string name="pad_auto">Auto (first controller)</string>
+    <string name="kind_hint_switch">Switch Pro: emulators (Yuzu etc.) see a real Pro Controller with motion; some Android games only accept the XInput layout — switch to Generic if not detected.</string>
+    <string name="kind_hint_ds4">DualShock 4: best compatibility with Android games, includes the native motion channel.</string>
+    <string name="kind_hint_generic">Generic: standard Android layout (left stick X/Y, right stick Z/RZ, L2/R2 on GAS/BRAKE). Best compatibility, right-stick mapping only. Pick this for native games like MHRise if the other two are not detected.</string>
+
+    <string name="section_gyro">Gyro</string>
+    <string name="label_trigger">Trigger</string>
+    <string name="label_target">Output</string>
+    <string name="label_sens">Sensitivity (total)</string>
+    <string name="label_sens_x">Horizontal extra multiplier</string>
+    <string name="label_sens_y">Vertical extra multiplier</string>
+    <string name="label_rate">Full-stick angular rate (lower = more sensitive)</string>
+    <string name="label_dead">Deadzone</string>
+    <string name="label_smooth">Smoothing (higher = steadier)</string>
+    <string name="label_min_out">Minimum output (anti in-game deadzone)</string>
+    <string name="hint_min_out">0 = off. Raising it lets slow fine aim cross the game\'s own stick deadzone; too high may jitter or drift.</string>
+    <string name="min_out_off">Off</string>
+    <string name="btn_gyro_reset">Restore gyro defaults</string>
+    <string name="dialog_gyro_reset_title">Restore gyro defaults</string>
+    <string name="dialog_gyro_reset_message">Will reset: sensitivity ×1.00, horizontal/vertical multipliers ×1.00, full-stick rate 110°/s, deadzone 0.01, smoothing 0.05, minimum output 0. Other settings stay unchanged.</string>
+    <string name="btn_yes">Yes</string>
+    <string name="toast_gyro_reset">Gyro settings restored to defaults</string>
+    <string name="out_hint_native">Native motion: gyro is only put into the HID motion channel for emulators. Native games such as MHRise cannot read it — the camera will not move.</string>
+    <string name="out_hint_both">Both: right-stick mapping plus motion data in the HID report.</string>
+    <string name="out_hint_stick">Right stick: rotation speed is converted to right-stick motion. Works in every game — recommended for MHRise.</string>
+
+    <string name="section_curve">Stick response curve</string>
+    <string name="curve_desc">The curve decides how much stick output you get at slow rotation. Linear is the most direct; Steep suits fast flicks; Soft suits fine aiming. Choose Custom to drag the three control points.</string>
+    <string name="label_preset">Preset</string>
+    <string name="curve_hint_linear">Linear: output follows rotation speed directly.</string>
+    <string name="curve_hint_steep">Steep: small rotations give large stick output — good for fast flicks, harder for fine aim.</string>
+    <string name="curve_hint_soft">Soft: small rotations are finer — good for long-range precision.</string>
+    <string name="curve_hint_custom">Custom: drag the three points; X is rotation speed, Y is stick output.</string>
+
+    <string name="section_axis">Axes &amp; direction</string>
+    <string name="axis_desc">Auto uses gravity to detect how you hold the phone, so turning and looking up feel the same in portrait and landscape. Only set the axes manually if Auto misbehaves.</string>
+    <string name="label_yaw">Yaw (left/right) axis</string>
+    <string name="label_pitch">Pitch (up/down) axis</string>
+    <string name="cb_inv_x">Invert horizontal</string>
+    <string name="cb_inv_y">Invert vertical</string>
+    <string name="cb_swap_xy">Swap horizontal/vertical</string>
+    <string name="cb_override">Override the physical right stick while gyro is active</string>
+    <string name="btn_cal">Calibrate gyro drift (hold still for 1 s)</string>
+
+    <string name="section_diag">About &amp; diagnostics</string>
+    <string name="btn_self_test">Self-test: check uhid and input devices</string>
+    <string name="btn_logs">View logs</string>
+    <string name="btn_about">About GyroFuse</string>
+    <string name="footer_hint">This app registers a virtual HID gamepad through Shizuku shell access and grabs the physical controller exclusively, so games only see one pad. No root required.</string>
+
+    <string-array name="pad_kinds">
+        <item>Switch Pro (recommended)</item>
+        <item>DualShock 4 / PS4</item>
+        <item>Generic gamepad (best compatibility)</item>
+    </string-array>
+    <string-array name="kind_names">
+        <item>Switch Pro</item>
+        <item>DualShock 4</item>
+        <item>Generic</item>
+    </string-array>
+    <string-array name="gyro_modes">
+        <item>Off</item>
+        <item>Always on</item>
+        <item>Hold L2</item>
+        <item>Hold R2</item>
+        <item>L2 toggle</item>
+        <item>R2 toggle</item>
+    </string-array>
+    <string-array name="gyro_outputs">
+        <item>Right stick</item>
+        <item>Native motion (emulators)</item>
+        <item>Both</item>
+    </string-array>
+    <string-array name="axis_names">
+        <item>X axis</item>
+        <item>Y axis</item>
+        <item>Z axis</item>
+        <item>Auto (by grip)</item>
+    </string-array>
+    <string-array name="curve_presets">
+        <item>Linear</item>
+        <item>Steep</item>
+        <item>Soft</item>
+        <item>Custom</item>
+    </string-array>
+    <string-array name="theme_modes">
+        <item>Follow system</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+    <string-array name="theme_presets">
+        <item>Nightflame</item>
+        <item>Deep space</item>
+        <item>Graphite</item>
+        <item>Warm sand</item>
+        <item>Mist teal</item>
+    </string-array>
+    <string-array name="accent_names">
+        <item>Green</item>
+        <item>Blue</item>
+        <item>Purple</item>
+        <item>Orange</item>
+        <item>Pink</item>
+        <item>Cyan</item>
+    </string-array>
+    <string-array name="languages">
+        <item>中文</item>
+        <item>English</item>
+    </string-array>
+    <string-array name="home_actions">
+        <item>Switch to previous app</item>
+        <item>Open recents</item>
+        <item>None (ignore long press)</item>
+    </string-array>
+    <string-array name="orientation_options">
+        <item>Charging port on the right (landscape)</item>
+        <item>Charging port on the left (reverse landscape)</item>
+        <item>Follow system / auto-rotate</item>
+    </string-array>
+
+    <string name="settings_title">Appearance &amp; controls</string>
+    <string name="label_color_mode">Color mode</string>
+    <string name="label_preset_theme">Theme preset</string>
+    <string name="cb_custom_accent">Use custom accent color (otherwise follow the preset)</string>
+    <string name="label_language">Language</string>
+    <string name="label_home_key">Long-press controller Home</string>
+    <string name="label_interface">Interface</string>
+    <string name="cb_swap_ab">Swap A/B in the %1$s UI (does not affect the virtual pad seen by games)</string>
+    <string name="settings_tip">Changes apply immediately. Curves, sliders and tab settings are kept.</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_copy_all">Copy all</string>
+
+    <string name="orient_title">Manual landscape</string>
+    <string name="orient_hint">If the screen appears upside down, pick the other direction.</string>
+
+    <string name="shizuku_unavailable">not running (start and authorize it)</string>
+    <string name="shizuku_no_permission">running but this app is not authorized</string>
+    <string name="shizuku_connected">authorized, shell service connected</string>
+    <string name="shizuku_binding">authorized, connecting to the shell service…</string>
+    <string name="shizuku_waiting">authorized, waiting for the shell service</string>
+
+    <string name="status_shizuku_prefix">Shizuku: %1$s</string>
+    <string name="status_pad_running">Virtual pad: running · %1$s · %2$s</string>
+    <string name="status_pad_starting">Virtual pad: starting…</string>
+    <string name="status_pad_stopped">Virtual pad: stopped</string>
+    <string name="grab_off">grab off</string>
+    <string name="grab_ok">grab active</string>
+    <string name="grab_fail">grab failed</string>
+    <string name="grab_unknown">grab unknown</string>
+    <string name="hint_grab_failed">Exclusive grab failed: the game may also receive the physical controller. Check logs or the system restrictions.</string>
+    <string name="hint_bottom_error">Native error: %1$s</string>
+    <string name="live_format">Gyro: %1$s   L2:%2$.2f R2:%3$.2f\nRate: %4$.0f Hz   RS: %5$+.2f / %6$+.2f   Samples: %7$d</string>
+    <string name="gyro_active">active</string>
+    <string name="gyro_idle">idle</string>
+    <string name="live_empty">Gyro: —   Rate: —   RS: —</string>
+
+    <string name="toast_starting">Starting virtual pad…</string>
+    <string name="toast_restart_for_grab">Restart the virtual pad to apply the grab change</string>
+    <string name="toast_start_first">Start the fusion first</string>
+    <string name="toast_calibrating">Calibrating — keep the controller still for 1 s</string>
+    <string name="toast_need_shizuku">Authorize Shizuku first</string>
+    <string name="toast_enum_failed">Enumeration failed: %1$s</string>
+    <string name="toast_no_pad">No controller found — check the USB-C connection and the pad\'s power</string>
+    <string name="toast_allow_in_shizuku">Allow this app in the Shizuku dialog</string>
+    <string name="toast_shizuku_ok">Shizuku authorized, connecting to the shell service</string>
+    <string name="toast_need_shizuku_bound">Authorize and connect Shizuku first</string>
+    <string name="toast_self_testing">Running self-test (registers a temporary virtual pad)</string>
+    <string name="toast_copied">Copied to clipboard</string>
+    <string name="toast_shizuku_missing">Shizuku is not installed</string>
+
+    <string name="dialog_shizuku_title">Shizuku required</string>
+    <string name="dialog_shizuku_message">This app uses Shizuku to get shell access for registering the virtual gamepad. No root needed.\n\n1. Install Shizuku (Play Store / GitHub)\n2. Enable Wireless debugging in Developer options and start Shizuku via its pairing flow\n3. Come back here and tap “Grant Shizuku”\n\nIf Shizuku is already running but the app still shows disconnected, open it with the button below.</string>
+    <string name="btn_open_shizuku">Open Shizuku</string>
+    <string name="btn_download_shizuku">Download</string>
+    <string name="dialog_self_test_title">Self-test result</string>
+    <string name="dialog_logs_title">Runtime logs</string>
+    <string name="logs_no_service">Shell service is not connected yet.\n\n%1$s\n\n--- Diagnostics ---\n%2$s\n\nIf it never connects: make sure Shizuku was started via Wireless debugging (v13+), then force-stop this app in Shizuku and retry.</string>
+    <string name="service_exited">padgyrod exited (check logs: /dev/uhid permission or SELinux)</string>
+    <string name="logs_empty">(no logs)</string>
+    <string name="logs_read_failed">Failed to read logs: %1$s</string>
+    <string name="self_test_failed">selfTest failed: %1$s</string>
+    <string name="self_test_empty">(no output)</string>
+    <string name="about_title">About %1$s</string>
+    <string name="about_bilibili_label">Bilibili: </string>
+    <string name="btn_license">License</string>
+    <string name="dialog_license_title">License &amp; third-party notices</string>
+    <string name="license_load_failed">Failed to load license text: %1$s</string>
+    <string name="about_text">%1$s  v%2$s\nMerges a physical controller and the phone gyroscope into one virtual HID gamepad.\n\nAuthor: Henry × Claude Code × DeepSeek\n[[BILIBILI]]\nCopyright © 2026 Henry. All rights reserved.\nLicense: free for personal, non-commercial use; unmodified official packages may be shared free of charge; modification, sale, or commercial use is prohibited. See the License button below for the full terms.\n\nThird-party components:\n• Shizuku API — MIT License (Copyright © 2021 RikkaW); its terms are independent of this app\'s license\n• AndroidX Annotation — Apache License 2.0\n• Switch Pro and DualShock 4 report formats reference the Linux hid-nintendo / hid-playstation drivers (GPL-2.0); only protocol facts were used, no code copied.\n\nReferences:\n• Shizuku (rootless shell access)\n  https://github.com/RikkaApps/Shizuku\n• Linux hid-nintendo / hid-playstation (Switch Pro &amp; DS4 protocols)\n  https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git\n\nNot affiliated with Nintendo / Sony / Capcom. Personal tool only.\nThe virtual pad is local to this device and contains no game code or assets.</string>
+    <string name="diag_config_header">Current config:</string>
+    <string name="diag_section_header">--- Diagnostics ---</string>
+
+    <string name="notif_channel">Virtual pad</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_stop">Stop</string>
+    <string name="notif_idle">Idle</string>
+    <string name="notif_connecting">Connecting…</string>
+    <string name="notif_running">Running</string>
+    <string name="notif_failed">Start failed</string>
+    <string name="notif_stopped">Stopped</string>
+    <string name="notif_active">Gyro active</string>
+    <string name="notif_wait_trigger">Running (hold a trigger for gyro)</string>
+    <string name="notif_waiting_shizuku">Waiting for Shizuku…</string>
+    <string name="curve_y_output">Output</string>
+    <string name="curve_x_input">Input →</string>
+    <string name="curve_drag_hint">(draggable in Custom)</string>
+    <string name="no_gyro">This device has no gyroscope</string>
+</resources>
